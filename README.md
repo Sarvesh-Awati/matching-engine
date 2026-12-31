@@ -2,7 +2,7 @@
 
 An order matching engine in C++17 for a single instrument. It keeps the waiting buy and sell orders, and matches each new order by price first and arrival time second, the way most stock exchanges do.
 
-It comes with a web page that replays every step of the algorithm. The page runs the same C++ code, compiled to WebAssembly. Open `web/index.html` in a browser; there is nothing to install and no server.
+It comes with a web page that replays every step of the algorithm. The page runs the same C++ code, compiled to WebAssembly. **[Try it here](https://sarvesh-awati.github.io/matching-engine/)**, or open `web/index.html` from a copy of this repository.
 
 ## How it works
 
