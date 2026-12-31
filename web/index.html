@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order matching engine, step by step</title>
+  <meta name="description" content="Watch a C++ order matching engine pair buyers with sellers, one step at a time.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Order matching engine</h1>
+    <p>An exchange keeps a list of waiting buyers and sellers, and pairs them up. Place an order and watch each decision. The matching runs in C++, compiled to run in this page.</p>
+  </header>
+
+  <section class="examples" aria-label="Examples">
+    <span>Try an example:</span>
+    <div id="examples"></div>
+  </section>
+
+  <main>
+    <div class="stack">
+      <section class="panel book" aria-labelledby="book-title">
+        <div class="panel-head">
+          <h2 id="book-title">Order book</h2>
+          <button type="button" id="clear" class="quiet">Clear the book</button>
+        </div>
+        <div class="columns" aria-hidden="true"><span>Price</span><span>Total</span><span>Waiting orders, oldest first</span></div>
+        <div id="asks" class="side sell" role="list" aria-label="Sellers"></div>
+        <div id="spread" class="spread"></div>
+        <div id="bids" class="side buy" role="list" aria-label="Buyers"></div>
+        <p class="hint">Select a waiting order to cancel it.</p>
+      </section>
+
+      <section class="panel lookup-panel" aria-labelledby="lookup-title">
+        <h2 id="lookup-title">Order lookup</h2>
+        <p class="hint">A hash map from order id to its place in the book. A cancel uses it to jump straight to the order, without searching.</p>
+        <div id="lookup" class="lookup"></div>
+      </section>
+
+      <section class="panel trades-panel" aria-labelledby="trades-title">
+        <h2 id="trades-title">Trades</h2>
+        <div id="trades" class="trades"></div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <form class="panel" id="order-form">
+        <h2>Place an order</h2>
+        <div class="fields">
+          <fieldset>
+            <legend>Side</legend>
+            <label><input type="radio" name="side" value="buy" checked><span>Buy</span></label>
+            <label><input type="radio" name="side" value="sell"><span>Sell</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Type</legend>
+            <label><input type="radio" name="type" value="limit" checked><span>Limit</span></label>
+            <label><input type="radio" name="type" value="market"><span>Market</span></label>
+          </fieldset>
+          <label class="field">Quantity<input type="number" name="quantity" min="1" max="1000000" step="1" value="50" required></label>
+          <label class="field">Price<input type="number" name="price" min="1" max="1000000" step="1" value="100" required></label>
+          <button type="submit" class="primary">Place order</button>
+        </div>
+        <p class="hint" id="type-hint"></p>
+      </form>
+
+      <section class="panel steps" aria-labelledby="steps-title">
+        <div class="panel-head">
+          <h2 id="steps-title">What the engine is doing</h2>
+          <span id="counter" class="counter"></span>
+        </div>
+        <div id="incoming" class="incoming" hidden>
+          <span id="incoming-label"></span>
+          <div class="bar"><div id="incoming-bar"></div></div>
+          <span id="incoming-left"></span>
+        </div>
+        <div class="explain" aria-live="polite">
+          <strong id="step-title"></strong>
+          <p id="step-text"></p>
+        </div>
+        <div class="controls">
+          <button type="button" id="back">Back</button>
+          <button type="button" id="next">Next</button>
+          <button type="button" id="play">Play</button>
+          <button type="button" id="end">Skip to end</button>
+        </div>
+        <ol id="code" class="code" aria-label="Simplified algorithm"></ol>
+      </section>
+    </div>
+  </main>
+
+  <noscript>This page needs JavaScript to run the engine.</noscript>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
