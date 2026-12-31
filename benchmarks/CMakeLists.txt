@@ -1,2 +1,2 @@
-# Benchmark — will be implemented in stage (f).
-# Placeholder to keep the top-level CMakeLists.txt happy.
+add_executable(orderbook_benchmark benchmark.cpp)
+target_link_libraries(orderbook_benchmark PRIVATE orderbook)

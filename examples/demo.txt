@@ -1,0 +1,20 @@
+# Three sellers. Orders 1 and 2 ask the same price, and 1 arrived first.
+sell 50 101
+sell 30 101
+sell 40 102
+buy 25 99
+book
+
+# This buyer accepts up to 102, so it takes 101 first, oldest order first.
+trace on
+buy 100 102
+book
+
+# Cancel goes straight to the order through the id lookup.
+cancel 4
+cancel 4
+
+# A market order takes what is there and never waits.
+sell 10 market
+buy 500 market
+book
